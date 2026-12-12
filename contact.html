@@ -1,37 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anis Tabakovic | Kontakt</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kontakt zu Anis Tabakovic, Business IT Student in Basel">
+  <title>Anis Tabakovic | Kontakt</title>
+  <script>try { if(localStorage.getItem("theme")==="light") document.documentElement.dataset.theme="light"; } catch {}</script>
+  <link rel="icon" href="static/signature.svg">
+  <link rel="stylesheet" href="static/styles.css">
 </head>
-<body>
-    <div class="navbar">
-        <a href="index.html" class="logo">AT.</a>
-        <div class="navbar-links">
-            <a href="cv.html">CV</a>
-            <a href="project.html">Projekte</a>
-            <a href="contact.html">Kontakt</a>
-        </div>
-        <div class="hamburger-menu">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
-    </div>
-    <div class="content">
-        <h1>Kontakt</h1>
-        <p>Sie können mich über folgende Kanäle kontaktieren:</p>
-        <ul>
-            <li>E-Mail: <a href="mailto:anis.tabakovic@stud.edubs.ch">anis.tabakovic@stud.edubs.ch</a></li>
-            <li>GitHub: <a href="https://github.com/AnisTabakovic" target="_blank">AnisTabakovic</a></li>
-            <li>LinkedIn: <a href="https://www.linkedin.com/in/anis-tabakovic-61373b28a/" target="_blank">Anis Tabakovic</a></li>
-        </ul>
-    </div>
-    <footer>
-        <p>© Anis Tabakovic 2025</p>
-    </footer>
-    <script src="script.js"></script>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Hauptnavigation">
+      <a class="logo" href="index.html" aria-label="Anis Tabakovic, Startseite"><img alt="" src="static/chrome-a.png" width="240" height="167"></a>
+      <div id="nav">
+        <a href="index.html#about">Über mich</a>
+        <a href="index.html#projects">Projekte</a>
+        <a href="cv.html">CV</a>
+      </div>
+      <button type="button" class="theme" aria-label="Hellen Modus einschalten">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
+      </button>
+      <div class="language">
+        <a lang="de" href="contact.html" aria-current="page">DE</a>
+        <span>/</span>
+        <a lang="en" href="en/contact.html">EN</a>
+      </div>
+      <a class="contact magnetic" href="contact.html">Kontakt <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+      <button class="menu" aria-label="Menü" aria-controls="nav" aria-expanded="false"></button>
+    </nav>
+  </header>
+  <main class="content contact-page">
+    <p class="role">Anis Tabakovic</p>
+    <h1>Kontakt<span class="dot">.</span></h1>
+    <ul class="channels">
+        <li><a href="mailto:anis.t1708@icloud.com"><span>anis.t1708@icloud.com</span><svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a></li>
+        <li><a href="https://github.com/AnisTabakovic" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/anis-tabakovic-61373b28a/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a></li>
+      </ul>
+  </main>
+  <footer class="wrap">
+    <span>© Anis Tabakovic 2026</span>
+    <a href="#top" aria-label="Nach oben"><svg class="arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+  </footer>
+
+  <script src="static/script.js"></script>
 </body>
 </html>

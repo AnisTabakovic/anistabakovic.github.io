@@ -1,129 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anis Tabakovic | Lebenslauf</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Lebenslauf von Anis Tabakovic, Business IT Student in Basel">
+  <title>Anis Tabakovic | Lebenslauf</title>
+  <script>try { if(localStorage.getItem("theme")==="light") document.documentElement.dataset.theme="light"; } catch {}</script>
+  <link rel="icon" href="static/signature.svg">
+  <link rel="stylesheet" href="static/styles.css">
+  <link rel="stylesheet" href="static/interests.css">
 </head>
-<body>
-    <div class="navbar">
-        <a href="index.html" class="logo">AT.</a>
-        <div class="navbar-links">
-            <a href="cv.html">CV</a>
-            <a href="project.html">Projekte</a>
-            <a href="contact.html">Kontakt</a>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Hauptnavigation">
+      <a class="logo" href="index.html" aria-label="Anis Tabakovic, Startseite"><img alt="" src="static/chrome-a.png" width="240" height="167"></a>
+      <div id="nav">
+        <a href="index.html#about">Über mich</a>
+        <a href="index.html#projects">Projekte</a>
+        <a href="cv.html" aria-current="page">CV</a>
+      </div>
+      <button type="button" class="theme" aria-label="Hellen Modus einschalten">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
+      </button>
+      <div class="language">
+        <a lang="de" href="cv.html" aria-current="page">DE</a>
+        <span>/</span>
+        <a lang="en" href="en/cv.html">EN</a>
+      </div>
+      <a class="contact magnetic" href="contact.html">Kontakt <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+      <button class="menu" aria-label="Menü" aria-controls="nav" aria-expanded="false"></button>
+    </nav>
+  </header>
+  <main class="content resume">
+    <p class="role">Anis Tabakovic</p>
+    <h1>Lebenslauf<span class="dot">.</span></h1>
+    <section class="cv-section">
+      <h2>Profil</h2>
+      <p>Ich studiere Business IT an der FHNW in Basel und arbeite im Backoffice-Support am Universitätsspital Basel. Im Praktikum bei Smart Work habe ich ein Ticketsystem für den IT-Support entwickelt.</p>
+      <ul class="contact-list"><li><a href="mailto:anis.t1708@icloud.com">anis.t1708@icloud.com</a></li></ul>
+    </section>
+    <section class="cv-section">
+      <h2>Berufserfahrung</h2>
+      <div class="timeline employment">
+        <article class="timeline-item current" id="hospital">
+          <span class="employer-logo"><img src="static/employers/hospital.svg" alt="" width="64" height="64"></span>
+          <span class="timeline-period">Aktuell</span>
+          <strong>Universitätsspital Basel</strong>
+          <span class="position">Studentische Aushilfe im Backoffice-Support</span>
+        </article>
+        <details class="timeline-item" id="coople">
+          <summary>
+            <span class="employer-logo"><img src="static/employers/coople.svg" alt="" width="64" height="64"></span>
+            <span class="timeline-period">2026</span>
+            <strong>Coople</strong>
+            <span class="position">Kellner und Servicemitarbeiter</span>
+          </summary>
+          <div class="job-info"><p>Gästebetreuung und Service im Mövenpick Hotel Basel sowie bei Veranstaltungen für Globus und Wassermann &amp; Co.</p></div>
+        </details>
+        <details class="timeline-item" id="smartwork">
+          <summary>
+            <span class="employer-logo"><img src="static/employers/smartwork.png" alt="" width="64" height="64"></span>
+            <span class="timeline-period">August 2025 – Juli 2026</span>
+            <strong>Smart Work AG Basel</strong>
+            <span class="position">Praktikum in der Applikationsentwicklung</span>
+          </summary>
+          <div class="job-info"><p>Ich habe ein Ticketsystem mit Vue.js, Node.js und MySQL entwickelt, Funktionen getestet und Fehler analysiert.</p><a class="work-link" href="index.html#tickets">Ticketsystem ↗</a></div>
+        </details>
+        <details class="timeline-item" id="coop">
+          <summary>
+            <span class="employer-logo"><img src="static/employers/coop.svg" alt="" width="64" height="64"></span>
+            <span class="timeline-period">Oktober 2024</span>
+            <strong>Coop Rauracher</strong>
+            <span class="position">Ferienjob an der Kasse</span>
+          </summary>
+          <div class="job-info"><p>Kundenbetreuung, Kasse und Verkauf.</p></div>
+        </details>
+        <details class="timeline-item" id="aumatt">
+          <summary>
+            <span class="employer-logo"><img src="static/employers/aumatt.png" alt="" width="64" height="64"></span>
+            <span class="timeline-period">Januar 2024</span>
+            <strong>Seniorenzentrum Aumatt</strong>
+            <span class="position">Ferienjob in der Hotellerie</span>
+          </summary>
+          <div class="job-info"><p>Gästebetreuung und Organisation im Service.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="cv-section">
+      <h2>Ausbildung</h2>
+      <div class="timeline">
+        <details class="timeline-item" id="fhnw">
+          <summary>
+            <span class="school-logo"><img src="static/education/fhnw.png" alt="" width="64" height="64"></span>
+            <span class="timeline-period">Seit September 2026</span>
+            <strong>FHNW Basel</strong>
+            <span class="position">Bachelorstudium Business Information Technology</span>
+            <span class="campus">Campus Dreispitz</span>
+          </summary>
+          <div class="job-info"><a class="work-link" href="index.html#quiz">QuizBit ↗</a></div>
+        </details>
+        <details class="timeline-item" id="ims">
+          <summary>
+            <span class="school-logo"><img src="static/education/ims.svg" alt="" width="64" height="64"></span>
+            <span class="timeline-period">August 2022 – Juli 2026</span>
+            <strong>Informatikmittelschule Basel</strong>
+            <span class="position">Informatiker EFZ in Applikationsentwicklung mit Berufsmaturität</span>
+          </summary>
+          <div class="job-info ims-projects">
+            <a class="work-link" href="index.html#cloud">OmniCloud <span aria-hidden="true">↗</span></a>
+            <a class="work-link" href="index.html#tickets">Ticketsystem <span aria-hidden="true">↗</span></a>
+            <a class="work-link" href="index.html#tasks">To-Do <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="cv-section">
+      <h2>Fähigkeiten</h2>
+      <div class="skill-groups">
+        <div class="skill-switch" role="group" aria-label="Bereich auswählen" hidden>
+          <button type="button" aria-controls="practice" aria-pressed="true">Arbeitsweise</button>
+          <button type="button" aria-controls="technologies" aria-pressed="false">Technologien</button>
         </div>
-        <div class="hamburger-menu">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
-    </div>
-    <div class="content">
-        <h1>Curriculum Vitae</h1>
-        <p>Mein CV ist auch als PDF verfügbar. <a href="Lebenslauf_Tabakovic_Anis.pdf">Hier</a></p>
-        <hr>
-        <div class="cv-section">
-            <h2>Schulbildung</h2>
-            <p>Dies ist die aktuelle Modulnotenübersicht. <a href="Modulnotenübersicht.pdf">Hier</a></p>
-            <p>
-                <strong>Seit 2022:</strong> Informatikmittelschule Basel (voraussichtlicher Abschluss: 2026, EFZ mit BM)<br>
-            </p>
-        </div>
-        <hr>
-        <div class="cv-section">
-            <h2>Berufserfahrung</h2>
-            <p>
-                <strong>Januar 2025:</strong> Aushilfe im Aquabasilea als Gastromitarbeiter <br>
-                <strong>Oktober 2024:</strong> Ferienjob im Coop Rauracher als Kassenmitarbeiter <br>
-                <strong>2023 - 2024:</strong> Ferienjob im Seniorenzentrum Aumatt als Hotellerie
-            </p>
-        </div>
-        <hr>
-        <div class="cv-section">
-            <h2>Sprachkenntnisse</h2>
-            <p>
-                <strong>Deutsch:</strong> Muttersprache<br>
-                <strong>Serbokroatisch:</strong> Muttersprache<br>
-                <strong>Englisch:</strong> Sehr gute Kenntnisse (6 Jahre), 2025 C1 Cambridge English Advanced <br>
-                <strong>Französisch:</strong> Gute Kenntnisse (8 Jahre), 2024 DELF Diplom B1
-            </p>
-        </div>
-        <hr>
-        <div class="cv-section">
-            <h2>Informatikkompetenzen / Skillchart</h2>
-            <p>Mein Skillchart ist auch als PDF verfügbar. <a href="I2a_Skillchart_Tabakovic_Anis.pdf">Hier</a></p>
-            <div class="skills-chart">
-                <div class="skills-table">
-                    <div class="skills-category">
-                        <h3>Programmiersprachen</h3>
-                        <ul>
-                            <li>HTML: <span class="skill-level">★★★★☆</span></li>
-                            <li>CSS: <span class="skill-level">★★★☆☆</span></li>
-                            <li>Java: <span class="skill-level">★★★☆☆</span></li>
-                            <li>Python: <span class="skill-level">★★★★☆</span></li>
-                            <li>PHP: <span class="skill-level">★★★★☆</span></li>
-                            <li>JavaScript: <span class="skill-level">★★☆☆☆</span></li>
-                        </ul>
-                    </div>
-                    <div class="skills-category">
-                        <h3>Entwicklungsumgebungen</h3>
-                        <ul>
-                            <li>Eclipse: <span class="skill-level">★★★★☆</span></li>
-                        </ul>
-                    </div>
-                    <div class="skills-category">
-                        <h3>Datenbanken</h3>
-                        <ul>
-                            <li>Maria DB: <span class="skill-level">★★☆☆☆</span></li>
-                            <li>MySQL: <span class="skill-level">★★★☆☆</span></li>
-                        </ul>
-                    </div>
-                    <div class="skills-category">
-                        <h3>Betriebssysteme</h3>
-                        <ul>
-                            <li>OSX: <span class="skill-level">★★★☆☆</span></li>
-                            <li>MS Office: <span class="skill-level">★★★★☆</span></li>
-                        </ul>
-                    </div>
-                    <div class="skills-category">
-                        <h3>Tools</h3>
-                        <ul>
-                            <li>Windows: <span class="skill-level">★★★☆☆</span></li>
-                            <li>Git: <span class="skill-level">★★★☆☆</span></li>
-                            <li>Office 365: <span class="skill-level">★★★★★</span></li>
-                            <li>BPMN: <span class="skill-level">★★★★☆</span></li>
-                            <li>Docker: <span class="skill-level">★★★☆☆</span></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="legend">
-                    <h3>Legende</h3>
-                    <ul>
-                        <li>★☆☆☆☆ Grundkenntnisse, keine praktische Erfahrung</li>
-                        <li>★★☆☆☆ Zusammenhänge, wenig praktische Erfahrung</li>
-                        <li>★★★☆☆ Theoretische Kenntnisse, praktische Erfahrungen</li>
-                        <li>★★★★☆ Gute Kenntnisse, viel Erfahrung</li>
-                        <li>★★★★★ Experte, viel praktische Erfahrung</li>
-                    </ul>
-                </div>
+        <h3 class="skill-category">Arbeitsweise</h3>
+        <div class="skills" id="practice">
+          <details class="skill">
+            <summary>Teamarbeit</summary>
+            <div class="skill-example">
+              <h3>Auf mich ist Verlass.</h3>
+              <p>Ich kläre mit meinem Team, wer was übernimmt. Wenn ich mit meinem Teil fertig bin, schaue ich, wer noch Unterstützung braucht.</p>
             </div>
+          </details>
+          <details class="skill">
+            <summary>Problemlösung</summary>
+            <div class="skill-example">
+              <h3>Ich fange im Kleinen an.</h3>
+              <p>Ich taste mich gerne an neue Probleme heran. Zuerst versuche ich zu verstehen, wo es hakt. Dann probiere ich eine Idee nach der anderen aus.</p>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Sorgfalt</summary>
+            <div class="skill-example">
+              <h3>Ich schaue zweimal hin.</h3>
+              <p>Bevor ich etwas abgebe, schaue ich es mir noch einmal mit frischem Blick an. Stimmen die Zahlen? Fehlt irgendwo eine Angabe?</p>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Kommunikation</summary>
+            <div class="skill-example">
+              <h3>Ich frage nach.</h3>
+              <p>Wenn ich mir bei einer Aufgabe unsicher bin, fasse ich kurz in eigenen Worten zusammen, was ich verstanden habe. So merken wir früh, ob wir dasselbe meinen.</p>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Lernbereitschaft</summary>
+            <div class="skill-example">
+              <h3>Ich lerne durchs Ausprobieren.</h3>
+              <p>Wenn mich etwas Neues interessiert, suche ich mir ein kleines Beispiel. Dann ändere ich einzelne Dinge, bis ich verstehe, wie das Ganze funktioniert.</p>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Zuverlässigkeit</summary>
+            <div class="skill-example">
+              <h3>Ich halte Zusagen ein.</h3>
+              <p>Ich behalte meine Termine im Blick. Wenn ich merke, dass es knapp wird, melde ich mich frühzeitig und schlage einen neuen Termin vor.</p>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Kundenservice</summary>
+            <div class="skill-example">
+              <h3>Ich höre zuerst zu.</h3>
+              <p>Ich lasse mein Gegenüber das Anliegen in Ruhe erklären. Dann gehen wir gemeinsam den nächsten Schritt durch.</p>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Belastbarkeit</summary>
+            <div class="skill-example">
+              <h3>Ich behalte den Überblick.</h3>
+              <p>Wenn mehrere Dinge gleichzeitig anstehen, kläre ich zuerst, was dringend ist und wer auf mich wartet. Dann arbeite ich die Aufgaben der Reihe nach ab.</p>
+            </div>
+          </details>
         </div>
-        <hr>
-        <div class="cv-section">
-            <h2>Freizeitinteressen</h2>
-            <p>
-                <strong>Sport:</strong> Fussball, Basketball, Joggen, Fitnessstudio<br>
-                <strong>Musik:</strong> Klavierspielen<br>
-                <strong>Computer:</strong> Programmieren, Gaming, Filme und Serien schauen<br>
-                <strong>Zusätzlich:</strong> Mit Freunden rausgehen, Kochen
-            </p>
+        <h3 class="skill-category">Technologien</h3>
+        <div class="skills" id="technologies">
+          <details class="skill">
+            <summary>Python</summary>
+            <div class="skill-example">
+              <h3>QuizBit</h3>
+              <p>In QuizBit habe ich das Startmenü und die Auswertung programmiert. Am Ende jeder Lernrunde zeigt das Programm, wie viele Antworten richtig waren.</p>
+              <a class="work-link" href="index.html#quiz">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Vue.js</summary>
+            <div class="skill-example">
+              <h3>Ticketsystem</h3>
+              <p>Für mein Abschlussprojekt habe ich die Ticketübersicht gebaut. Dort sieht das Supportteam, welche Anfragen offen, in Arbeit oder erledigt sind.</p>
+              <a class="work-link" href="index.html#tickets">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Node.js</summary>
+            <div class="skill-example">
+              <h3>Ticketsystem</h3>
+              <p>Mit Node.js habe ich die Oberfläche mit der Datenbank verbunden. So kann das Supportteam den Status eines Tickets ändern und speichern.</p>
+              <a class="work-link" href="index.html#tickets">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>MySQL</summary>
+            <div class="skill-example">
+              <h3>Ticketsystem</h3>
+              <p>In MySQL speichert mein Ticketsystem die Supportanfragen und ihren Bearbeitungsstand.</p>
+              <a class="work-link" href="index.html#tickets">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>JavaScript</summary>
+            <div class="skill-example">
+              <h3>To-Do</h3>
+              <p>In meiner To-Do-App kann man Aufgaben nach Titel suchen und als wichtig oder dringend markieren. Die Eingaben prüfe ich vor dem Speichern mit JavaScript.</p>
+              <a class="work-link" href="index.html#tasks">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>HTML &amp; CSS</summary>
+            <div class="skill-example">
+              <h3>To-Do</h3>
+              <p>Für meine Aufgabenliste habe ich das Eingabeformular und die Übersicht mit HTML aufgebaut und mit CSS gestaltet.</p>
+              <a class="work-link" href="index.html#tasks">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>PHP</summary>
+            <div class="skill-example">
+              <h3>OmniCloud</h3>
+              <p>Für OmniCloud haben wir an der IMS mit PHP einen Cloud-Anbieter simuliert. Im Konfigurator lässt sich eine virtuelle Maschine zusammenstellen.</p>
+              <a class="work-link" href="index.html#cloud">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="skill">
+            <summary>Git &amp; GitHub</summary>
+            <div class="skill-example">
+              <h3>QuizBit</h3>
+              <p>Bei QuizBit haben wir im Team mit eigenen Branches gearbeitet und unsere Änderungen auf GitHub zusammengeführt.</p>
+              <a class="work-link" href="index.html#quiz">Zum Projekt <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
         </div>
-    </div>
-    <footer>
-        <p>© Anis Tabakovic 2025</p>
-    </footer>
-    <script src="script.js"></script>
+      </div>
+    </section>
+    <section class="cv-section">
+      <h2>Sprachen</h2>
+      <dl class="languages">
+        <div><dt>Deutsch</dt><dd>Muttersprache</dd></div>
+        <div><dt>Bosnisch</dt><dd>Muttersprache</dd></div>
+        <div><dt>Englisch</dt><dd>C1 (Cambridge)</dd></div>
+        <div><dt>Französisch</dt><dd>B1 (DELF)</dd></div>
+      </dl>
+    </section>
+    <section class="cv-section interests" id="interests" aria-labelledby="interest-title">
+      <h2 id="interest-title">Interessen</h2>
+      <ul class="interest-list">
+        <li>
+          <button type="button" aria-pressed="true" aria-controls="interest-scene" data-action="Chip öffnen" data-caption="Zieh den Chip zur Seite oder kippe ihn nach oben und unten.">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+            Technologie
+          </button>
+        </li>
+        <li>
+          <button type="button" aria-pressed="false" aria-controls="interest-scene" data-action="Ball hochhalten" data-caption="Triff den Ball rechts, um ihn nach links zu spielen, oder links, um ihn nach rechts zu spielen.">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 0M12 7l5 4-2 5H9l-2-5zM12 2v5M2 9l5 2m10 0 5-2M9 16l-3 4m9-4 3 4"/></svg>
+            Sport
+          </button>
+        </li>
+        <li>
+          <button type="button" aria-pressed="false" aria-controls="interest-scene" data-action="Nächstes Ziel" data-caption="Reiseziele">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 22 2 14 22l-3-9zM11 13 22 2"/></svg>
+            Reisen
+          </button>
+        </li>
+      </ul>
+      <div id="interest-scene" class="interest-scene">
+        <button type="button" class="play" aria-describedby="interest-caption">
+          <canvas width="1120" height="560" aria-hidden="true"></canvas>
+          <span class="keep-stats" hidden aria-hidden="true">
+            <span>Treffer <b class="current-score">0</b></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v6a6 6 0 0 1-12 0zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Rekord <b class="best-score">0</b></span>
+          </span>
+          <span class="play-hint"><span>Chip öffnen</span></span>
+        </button>
+        <div class="interest-nav">
+          <button type="button" class="travel-prev" aria-label="Vorheriges Reiseziel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <p id="interest-caption">Zieh den Chip zur Seite oder kippe ihn nach oben und unten.</p>
+          <button type="button" class="travel-next" aria-label="Nächstes Reiseziel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="destinations" role="group" aria-label="Reiseziele" hidden></div>
+        <output class="interest-status" aria-live="polite"></output>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Anis Tabakovic 2026</span>
+    <a href="#top" aria-label="Nach oben"><svg class="arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+  </footer>
+
+  <script src="static/script.js"></script>
+  <script src="static/postcards.js"></script>
+  <script src="static/interests.js"></script>
 </body>
 </html>

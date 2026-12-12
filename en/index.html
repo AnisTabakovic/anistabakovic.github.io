@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Portfolio of Anis Tabakovic, Business IT student in Basel">
+  <title>Anis Tabakovic | Portfolio</title>
+  <script>try { if(localStorage.getItem("theme")==="light") document.documentElement.dataset.theme="light"; } catch {}</script>
+  <link rel="icon" href="../static/signature.svg">
+  <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Navigation">
+      <a class="logo" href="index.html" aria-label="Anis Tabakovic, home"><img alt="" src="../static/chrome-a.png" width="240" height="167"></a>
+      <div id="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="cv.html">CV</a>
+      </div>
+      <button type="button" class="theme" aria-label="Switch to light mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
+      </button>
+      <div class="language">
+        <a lang="de" href="../index.html">DE</a>
+        <span>/</span>
+        <a lang="en" href="index.html" aria-current="page">EN</a>
+      </div>
+      <a class="contact magnetic" href="contact.html">Contact <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+      <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <section class="hero wrap" aria-labelledby="name">
+        <div class="identity">
+          <p class="role">Business IT Student</p>
+          <h1 id="name">Anis<br>Tabakovic<span class="dot">.</span></h1>
+        </div>
+        <div class="pitch">
+          <p class="lead">I study at FHNW in Basel, Switzerland, and build web apps for everyday use.</p>
+          <div class="actions">
+            <a class="primary magnetic" href="#projects">View projects <svg class="arrow down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+            <a class="plain" href="cv.html">Résumé <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <div class="track">
+        <div class="stage">
+          <div class="art">
+            <button type="button" class="metal" aria-label="Rotate the 3D A by dragging or using the arrow keys. Click to reset.">
+              <img src="../static/signature.png" width="1750" height="1400" alt="" draggable="false" fetchpriority="high">
+              <canvas id="chrome"></canvas>
+            </button>
+          </div>
+          <div class="portrait">
+            <img src="../static/anis-portrait.jpg" width="1122" height="1402" alt="Portrait of Anis Tabakovic">
+          </div>
+          <canvas id="particles" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <section class="about wrap" id="about">
+        <div>
+          <p class="role">Basel, CH</p>
+          <h2>About me<span class="dot">.</span></h2>
+          <p>Alongside my Business Information Technology degree, I work part-time in back-office support at University Hospital Basel.</p>
+          <p>I built a ticketing system during my internship at Smart Work AG Basel. After work, you’ll often find me on the football pitch or at the gym.</p>
+          <a class="plain" href="cv.html">View résumé <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+        </div>
+      </section>
+    </div>
+    <section class="projects wrap" id="projects">
+      <h2>Projects<span class="dot">.</span></h2>
+      <div class="grid">
+        <article id="quiz">
+          <div class="demo quiz">
+            <div class="panel">
+              <div class="demo-head"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4C9 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 0v16"/></svg>QuizBit</strong><small>01 / 03</small></div>
+              <p class="question" aria-live="polite">What is the capital of Canada?</p>
+              <div class="answers"><button>Toronto</button><button>Ottawa</button><button>Montréal</button></div>
+              <div class="result"><span role="status"></span><button class="next" hidden>Next <svg class="arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></button></div>
+            </div>
+          </div>
+          <div class="project-title"><h3>QuizBit</h3><small>Python / CSV</small></div>
+          <p>At FHNW, my team built QuizBit, a quiz app that runs in the terminal. I wrote the start menu and the results summary.</p>
+          <details><summary>Project details</summary>
+            <p>QuizBit reads study sets from CSV files and shuffles the questions. At the end you get a summary of your score. Try the three-question geography demo above.</p>
+            <a class="plain" href="https://github.com/Fedro2/quizbit" target="_blank" rel="noopener noreferrer">Team repository on GitHub <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+          </details>
+        </article>
+        <article id="tickets">
+          <div class="demo tickets">
+            <div class="panel">
+              <div class="demo-head"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></svg>#1042</strong><small>IT Support</small></div>
+              <p>Printer offline</p>
+              <ol class="steps" aria-live="polite">
+                <li aria-current="step">Open</li>
+                <li>In progress</li>
+                <li>Resolved</li>
+              </ol>
+              <button class="advance"><span>Assign to me</span> <svg class="arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></button>
+            </div>
+          </div>
+          <div class="project-title"><h3>Ticketing system</h3><small>Vue.js / Node.js / MySQL</small></div>
+          <p>My final project at Smart Work AG Basel. The web app brings support requests together and shows which tickets are in progress.</p>
+          <details><summary>Project details</summary>
+            <p>I built the interface with Vue.js and connected it to MySQL through Node.js. The demo above uses a fictional ticket and stores no data.</p>
+          </details>
+        </article>
+        <article id="tasks">
+          <div class="demo tasks">
+            <div class="panel">
+              <div class="demo-head"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 11v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9M8 11l4 4 9-11"/></svg>To-Do</strong><small class="task-count" aria-live="polite">1 / 3</small></div>
+              <div class="task-list">
+                <label><input type="checkbox" checked><span>Prepare study set</span></label>
+                <label><input type="checkbox"><span>Rehearse presentation</span></label>
+                <label><input type="checkbox"><span>Ask for feedback</span></label>
+              </div>
+              <progress value="1" max="3" aria-label="Completed tasks"></progress>
+            </div>
+          </div>
+          <div class="project-title"><h3>To-Do</h3><small>HTML / CSS / JavaScript</small></div>
+          <p>I built a single-page task manager for module 294. You can search tasks by title, group them by category and flag them as important or urgent.</p>
+          <a class="plain repo" href="https://github.com/AnisTabakovic/To-Do" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+        </article>
+        <article id="cloud">
+          <div class="demo cloud">
+            <div class="panel">
+              <div class="demo-head"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a4.7 4.7 0 0 1-.5-9.3A6.5 6.5 0 0 1 18 9a4.5 4.5 0 1 1 .2 9z"/></svg>OmniCloud</strong><small>Virtual machine</small></div>
+              <div class="config">
+                <label>CPU
+                  <select><option value="5">1 Core</option><option value="10" selected>2 Cores</option><option value="18">4 Cores</option><option value="30">8 Cores</option><option value="45">16 Cores</option></select>
+                </label>
+                <label>RAM
+                  <select><option value="5">512 MB</option><option value="10" selected>1 GB</option><option value="20">2 GB</option><option value="40">4 GB</option><option value="80">8 GB</option><option value="160">16 GB</option><option value="320">32 GB</option></select>
+                </label>
+                <label>SSD
+                  <select><option value="5">10 GB</option><option value="10" selected>20 GB</option><option value="20">40 GB</option><option value="40">80 GB</option><option value="120">240 GB</option><option value="250">500 GB</option><option value="500">1 TB</option></select>
+                </label>
+              </div>
+              <div class="demo-head"><span>Per month</span><output aria-live="polite">CHF 30</output></div>
+            </div>
+          </div>
+          <div class="project-title"><h3>OmniCloud</h3><small>PHP / HTML / CSS</small></div>
+          <p>Our IMS team built a simulated cloud provider. Change the CPU, RAM and SSD settings to see how they affect the monthly price.</p>
+          <a class="plain repo" href="https://github.com/AnisTabakovic/Lurati-Website" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+        </article>
+      </div>
+    </section>
+    <section class="connect wrap">
+      <h2><a href="contact.html">Contact<svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a></h2>
+      <ul class="channels">
+        <li><a href="mailto:anis.t1708@icloud.com"><span>anis.t1708@icloud.com</span><svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a></li>
+        <li><a href="https://github.com/AnisTabakovic" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/anis-tabakovic-61373b28a/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Anis Tabakovic 2026</span>
+    <a href="#top" aria-label="Back to top"><svg class="arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></a>
+  </footer>
+  <script src="../static/signature.js"></script>
+  <script src="../static/script.js"></script>
+  <script src="../static/particles.js"></script>
+  <script src="../static/intro.js"></script>
+</body>
+</html>
