@@ -4,7 +4,7 @@
   const small = matchMedia("(width < 560px), (width <= 1024px) and (orientation:portrait)");
   const clamp = v => Math.max(0,Math.min(1,v));
   function smooth(v) { const t=clamp(v); return t*t*(3-2*t); }
-  let model, photo, height, ratio, w, h, painted=false;
+  let model, photo, textBand, height, ratio, w, h, painted=false;
   let tx=0, ty=0, x=0, y=0, draw, frame, last=0, progress=0;
 
   function points(map,columns,rows) {
@@ -37,7 +37,9 @@
     const fade=smooth((p-.045)/.125)*(1-smooth((p-.76)/.195));
     const dark=document.documentElement.dataset.theme!=="light";
     const dimension=Math.min(model.width,h*.87);
-    const startY=model.top-(small.matches ? Math.min(p,.25)*height : 0);
+    // Interpolate in a space with the copy and actions removed. Fade out at
+    // the upper edge and reform below it, even when scrolling in reverse.
+    const endY=photo.top-(textBand?.height ?? 0);
     const scale=Math.max(.8,Math.min(1.6,photo.width/345));
     const add=dark?"lighter":"source-over";
     ctx.globalCompositeOperation=add;
@@ -48,7 +50,13 @@
       const angle=dot.angle+t*3.3;
       const a=dot.from,b=dot.to;
       const dx=(model.left+a[0]*model.width)*(1-t)+(photo.left+b[0]*photo.width)*t+Math.cos(angle)*spread;
-      const dy=(startY+a[1]*model.height)*(1-t)+(photo.top+b[1]*photo.height)*t+Math.sin(angle)*spread*.87;
+      let dy=(model.top+a[1]*model.height)*(1-t)+(endY+b[1]*photo.height)*t+Math.sin(angle)*spread*.87;
+      let opacity=fade;
+      if(textBand){
+        const distance=dy-textBand.top;
+        opacity*=smooth(Math.abs(distance)/36);
+        if(distance>=0) dy+=textBand.height;
+      }
       const tone=Math.min(255,Math.max(0,2.05*(b[2]-122)+122));
       const color=(a[2]*(1-t)+tone*t)|0;
       const settle=smooth((t-.74)/.26);
@@ -57,12 +65,12 @@
       ctx.fillStyle=wave>.18 && (dot.spark||dot.depth>.61)
         ? highlights[Math.floor(dot.angle*.79)] : shades[(dark?color:255-color)>>2];
       if(dot.spark && wave>.08){
-        ctx.globalAlpha=fade*.095*wave;
+        ctx.globalAlpha=opacity*.095*wave;
         ctx.fillRect(dx-size*1.8,dy-size*1.8,size*3.6,size*3.6);
-        ctx.globalAlpha=fade*.45*wave;
+        ctx.globalAlpha=opacity*.45*wave;
         ctx.fillRect(dx+Math.sin(angle)*size*1.6,dy-Math.cos(angle)*size*1.6,size*.68,size*.68);
       }
-      ctx.globalAlpha=fade*((.56+.43*dot.depth)*(1-settle)+.965*settle);
+      ctx.globalAlpha=opacity*((.56+.43*dot.depth)*(1-settle)+.965*settle);
       ctx.fillRect(dx-size/2,dy-size/2,size,size);
     }
     ctx.globalCompositeOperation="source-over";
@@ -206,10 +214,7 @@
     if(target!==progress) morphFrame=requestAnimationFrame(morph);
   }
   function paint() {
-    // On a stacked layout the signature must scroll away with the title.
     const stackedStill=small.matches && !motion.matches;
-    art.style.transform=small.matches ? "translateY("+(-target*height)+"px)" : "";
-    portrait.style.transform=stackedStill ? "translateY("+((1-target)*height)+"px)" : "";
     art.style.opacity=1-smooth((progress-.085)/.185);
     portrait.style.opacity=smooth((progress-.755)/.19);
     if(!motion.matches) {
@@ -226,24 +231,35 @@
     redraw();
   }
   function measure() {
-    // The sticky layer must release as soon as the About section reaches the top.
-    // Its content can be taller than one viewport, especially with enlarged text.
-    stage.style.height=$("#about").offsetHeight+"px";
-    art.style.transform="";
-    portrait.style.transform="";
-    w=stage.offsetWidth;
-    h=stage.offsetHeight;
+    const about=$("#about");
     height=$(".hero").offsetHeight;
     if(small.matches){
-      const title=$(".identity");
-      const center=(title.offsetTop+title.offsetHeight+$(".pitch").offsetTop)/2;
-      const top=$(".about>div").getBoundingClientRect().top-$("#about").getBoundingClientRect().top;
-      stage.style.setProperty("--artY",center+"px");
-      stage.style.setProperty("--photoY",(top-portrait.offsetHeight/2-34)+"px");
+      // Pin the drawing surface to the document, not the viewport. Its edges
+      // follow the name and About text without waiting for a scroll event.
+      const title=$(".identity"), pitch=$(".pitch");
+      const top=title.offsetTop+title.offsetHeight;
+      const bottom=height+$(".about>div").offsetTop;
+      const pitchY=pitch.offsetTop-top;
+      stage.style.position="absolute";
+      stage.style.width="100%";
+      stage.style.top=top+"px";
+      stage.style.height=(bottom-top)+"px";
+      stage.style.setProperty("--artY",(pitchY/2)+"px");
+      stage.style.setProperty("--photoY",(bottom-top-portrait.offsetHeight/2-34)+"px");
+      // Leave room for the glow around the largest sparks.
+      const padding=22;
+      textBand={top:pitchY-padding,height:pitch.offsetHeight+2*padding};
     } else {
+      stage.style.removeProperty("position");
+      stage.style.removeProperty("width");
+      stage.style.removeProperty("top");
+      stage.style.height=about.offsetHeight+"px";
       stage.style.setProperty("--artY",height/2+"px");
       stage.style.removeProperty("--photoY");
+      textBand=null;
     }
+    w=stage.offsetWidth;
+    h=stage.offsetHeight;
     const rect=stage.getBoundingClientRect();
     function relative(node) {
       const r=node.getBoundingClientRect();
